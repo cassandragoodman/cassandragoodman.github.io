@@ -167,6 +167,20 @@ a{color:inherit;}
 .faq-a{ overflow:hidden; max-height:0; transition:max-height .42s cubic-bezier(.16,.8,.2,1); }
 .faq-item.open .faq-a{ max-height:320px; }
 .faq-a p{ padding:0 4px 28px; color:var(--ink-soft); font-weight:300; font-size:1.02rem; max-width:720px; }
+  
+/* faq pricing table (scoped so it never affects other tables) */
+.faq-item.open .faq-a.has-table{ max-height:1400px; }
+.faq-a.has-table p{ padding-bottom:18px; }
+.table-wrap{ padding:0 4px 32px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.faq-table{ width:100%; border-collapse:collapse; border-top:1px solid var(--hair); font-size:.95rem; }
+.faq-table caption{ text-align:left; padding:0 0 14px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted-2); font-weight:600; }
+.faq-table th, .faq-table td{ padding:16px 18px 16px 0; text-align:left; vertical-align:top; border-bottom:1px solid var(--hair); }
+.faq-table thead th{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600; border-bottom:1px solid var(--gold); }
+.faq-table tbody th{ font-weight:500; color:var(--ink); }
+.faq-table tbody th small{ display:block; margin-top:2px; font-size:.85rem; font-weight:300; color:var(--muted); }
+.faq-table td{ font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem; font-weight:500; color:var(--ink); }
+.faq-table tbody tr:hover{ background:var(--canvas-2); }
+.table-note{ margin-top:14px; font-size:.85rem; font-weight:300; color:var(--muted); max-width:720px; }
 
 /* about */
 .about{ background:var(--canvas-2); }
@@ -246,7 +260,16 @@ a{color:inherit;}
   .nav.open{ transform:translateX(0); }
   .nav a{ font-size:15px; }
   .menu-btn{ display:block; }
-}
+  
+/* pricing table: stack each income band into its own block on phones */
+  .faq-table caption{ display:block; width:100%; }
+  .faq-table thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .faq-table, .faq-table tbody, .faq-table tr, .faq-table th, .faq-table td{ display:block; }
+  .faq-table tbody tr{ padding:16px 0; border-bottom:1px solid var(--hair); }
+  .faq-table th, .faq-table td{ border-bottom:0; padding:0; }
+  .faq-table tbody th{ margin-bottom:8px; }
+  .faq-table td{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:6px 0; font-size:1.25rem; }
+  .faq-table td::before{ content:attr(data-label); font-family:'Montserrat',-apple-system,Segoe UI,Roboto,sans-serif; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2); font-weight:600; }}
 </style>
 </head>
 <body class="no-js">
@@ -441,12 +464,82 @@ a{color:inherit;}
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q serif">Why should we work with you?</span><span class="pm">+</span></button>
-          <div class="faq-a"><p> MNy focus is on presenting the whole student through unique storytelling. While GPA and test scores matter, passion is often the deciding factor between an acceptance or a rejection when two similar students apply for the same program. Therefore, I emphasize the "why" in my counseling practice.</p></div>
+          <div class="faq-a"><p> My focus is on presenting the whole student through unique storytelling. While GPA and test scores matter, passion is often the deciding factor between an acceptance or a rejection when two similar students apply for the same program. Therefore, I emphasize the "why" in my counseling practice.</p></div>
          </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q serif">How much do your services cost?</span><span class="pm">+</span></button>
-          <div class="faq-a"><p>My services are offered on a sliding scale based on family income. Please refer to the table below. <style>
-</style> </p></div>
+          <div class="faq-a has-table">
+            <p>I believe that access to quality college counseling should not be determined solely by a family's financial circumstances. To make my services more accessible, I offer a sliding-scale pricing model based on annual household income.
+
+Discovery Session: $75–$225
+
+Application Intensive: $950–$2,750
+
+Comprehensive Counseling: $1,750–$5,000
+
+Individual Consulting Services: Starting at $150 per hour, with reduced rates available for qualifying families.
+
+Flexible, interest-free payment plans are available for package-based services. A limited number of additional reduced-cost placements are available each year for families experiencing financial hardship.
+
+I also offer a complimentary 20-minute introductory consultation to discuss your student's needs, answer questions, and determine which level of support is the best fit for your family.</p>
+            <div class="table-wrap">
+              <table class="faq-table">
+                <caption>Sliding-scale fees by household income</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Household income</th>
+                    <th scope="col">Discovery Session</th>
+                    <th scope="col">Application Intensive</th>
+                    <th scope="col">Comprehensive Counseling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Income Band 1<small>Under $50,000</small></th>
+                    <td data-label="Discovery Session">$75</td>
+                    <td data-label="Application Intensive">$950</td>
+                    <td data-label="Comprehensive Counseling">$1,750</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Income Band 2<small>$50,000-$74,999</small></th>
+                    <td data-label="Discovery Session">$100</td>
+                    <td data-label="Application Intensive">$1,350</td>
+                    <td data-label="Comprehensive Counseling">$2,500</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Income Band 3<small>$75,000-$99,999</small></th>
+                    <td data-label="Discovery Session">$150</td>
+                    <td data-label="Application Intensive">$1,850</td>
+                    <td data-label="Comprehensive Counseling">$3,500</td>
+                  <tr>
+                    <th scope="row">Income Band 4<small>$100,000-$150,000</small></th>
+                    <td data-label="Discovery Session">$175</td>
+                    <td data-label="Application Intensive">$2,300</td>
+                    <td data-label="Comprehensive Counseling">$4,250</td>
+                   <tr>
+                    <th scope="row">Income Band 5<small>Above $150,000</small></th>
+                    <td data-label="Discovery Session">$225</td>
+                    <td data-label="Application Intensive">$2,750</td>
+                    <td data-label="Comprehensive Counseling">$5,000</td> 
+                  </tr>
+                </tbody>
+              </table>
+               <p>I believe that access to quality college counseling should not be determined solely by a family's financial circumstances. To make my services more accessible, I offer a sliding-scale pricing model based on annual household income.
+
+Discovery Session: $75–$225
+
+Application Intensive: $950–$2,750
+
+Comprehensive Counseling: $1,750–$5,000
+
+Individual Consulting Services: Starting at $150 per hour, with reduced rates available for qualifying families.
+
+Flexible, interest-free payment plans are available for package-based services. A limited number of additional reduced-cost placements are available each year for families experiencing financial hardship.
+
+I also offer a complimentary 20-minute introductory consultation to discuss your student's needs, answer questions, and determine which level of support is the best fit for your family.</p>
+            </div>
+          </div>
+        </div>
         <div class="faq-item">
           </div>
           <button class="faq-q" aria-expanded="false"><span class="q serif">How do we get started?</span><span class="pm">+</span></button>
