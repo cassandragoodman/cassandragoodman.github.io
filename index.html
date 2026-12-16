@@ -121,6 +121,13 @@ a{color:inherit;}
 .svc-panel ul{ list-style:none; padding:0 32px 36px; }
 .svc-panel li{ position:relative; padding:7px 0 7px 20px; font-size:.93rem; font-weight:300; color:var(--ink-soft); border-top:1px solid var(--hair); }
 .svc-panel li:first-child{ border-top:0; }
+/* service cards with details always visible */
+.svc-static{ display:flex; flex-direction:column; flex:1; padding:40px 32px 36px; }
+.svc-static ul{ list-style:none; padding:0; margin:8px 0 28px; }
+.svc-static li{ position:relative; padding:7px 0 7px 20px; font-size:.93rem; font-weight:300; color:var(--ink-soft); border-top:1px solid var(--hair); }
+.svc-static li:first-child{ border-top:0; }
+.svc-static li::before{ content:''; position:absolute; left:0; top:16px; width:7px; height:1.5px; background:var(--gold); }
+.svc-price{ margin-top:auto; padding-top:20px; border-top:1px solid var(--gold); font-family:'Cormorant Garamond',Georgia,serif; font-size:2.2rem; font-weight:500; line-height:1; color:var(--ink); }
 .svc-panel li::before{ content:''; position:absolute; left:0; top:16px; width:7px; height:1.5px; background:var(--gold); }
 
 /* process */
@@ -345,53 +352,60 @@ a{color:inherit;}
       <h2 class="section-title rise" style="margin-top:14px;">Ways to work together</h2>
       <div class="goldrule rise d1" style="--rw:150px;margin-top:22px;"></div>
       <p class="section-lead rise d1">From a single strategy session to a full partnership, my support is scaled
-        to where a student is and how much help they want. Tap a service to see what's included.</p>
+        to where a student is and how much help they want. Here's whats included in each.</p>
     </div>
     <div class="services-grid rise d1">
       <div class="svc">
-        <button class="svc-head" aria-expanded="false">
+        <div class="svc-static">
           <div class="n">i.</div>
           <h3>Discovery Session</h3>
-          <div class="meta">Single session · by appointment</div>
-          <p>A focused one-on-one to map where a student stands today, surface options, and leave with clear next steps. A good place to start.</p>
-          <span class="svc-toggle"><span class="pm">+</span><span class="lbl-shut">What's included</span><span class="lbl-open">Hide details</span></span>
-        </button>
-        <div class="svc-panel"><ul>
-          <li>60–90 minute one-on-one (video or in person)</li>
-          <li>Honest read on where the student stands</li>
-          <li>A short, prioritized action plan</li>
-          <li>Recommended timeline for what comes next</li>
-        </ul></div>
+          <div class="meta">Approximately 2 hours of total work</div>
+          <ul>
+            <li>60–90-minute consultation</li>
+            <li>Student profile assessment</li>
+            <li>Preliminary college recommendations</li>
+            <li>Personalized action plan</li>
+            <li>Recommended application timeline</li>
+          </ul>
+          <div class="svc-price">$225</div>
+        </div>
       </div>
       <div class="svc">
-        <button class="svc-head" aria-expanded="false">
+        <div class="svc-static">
           <div class="n">ii.</div>
           <h3>Application Intensive</h3>
-          <div class="meta">Project-based · senior year</div>
-          <p>Hands-on support across the application process: a balanced college list, essay strategy and edits, timelines, and a careful review before anything is submitted.</p>
-          <span class="svc-toggle"><span class="pm">+</span><span class="lbl-shut">What's included</span><span class="lbl-open">Hide details</span></span>
-        </button>
-        <div class="svc-panel"><ul>
-          <li>Researched, balanced college list</li>
-          <li>Essay brainstorming, structure, and line edits</li>
-          <li>Application and deadline tracker</li>
-          <li>Full review before you hit submit</li>
-        </ul></div>
+          <div class="meta">Approximately 15–20 hours of total work</div>
+          <ul>
+            <li>Up to eight colleges</li>
+            <li>Six individual counseling meetings</li>
+            <li>College list development</li>
+            <li>Personal statement guidance</li>
+            <li>Supplemental essay feedback</li>
+            <li>Application review</li>
+            <li>Deadline management and client portal access</li>
+          </ul>
+          <div class="svc-price">$2,750</div>
+        </div>
       </div>
       <div class="svc">
-        <button class="svc-head" aria-expanded="false">
+        <div class="svc-static">
           <div class="n">iii.</div>
           <h3>Comprehensive Counseling</h3>
-          <div class="meta">Year-round partnership</div>
-          <p>An ongoing relationship from the first college conversation through final decisions. Regular check-ins and steady guidance at every stage.</p>
-          <span class="svc-toggle"><span class="pm">+</span><span class="lbl-shut">What's included</span><span class="lbl-open">Hide details</span></span>
-        </button>
-        <div class="svc-panel"><ul>
-          <li>Everything in the other services</li>
-          <li>Regular check-ins from start to finish</li>
-          <li>Course selection and activity planning</li>
-          <li>Interview prep and decision support</li>
-        </ul></div>
+          <div class="meta">Approximately 30–35 hours of total work over 12 months</div>
+          <ul>
+            <li>Up to 12 colleges</li>
+            <li>Regular individual counseling meetings</li>
+            <li>Academic and extracurricular planning</li>
+            <li>College research and application strategy</li>
+            <li>Essay guidance and feedback</li>
+            <li>Scholarship search strategy</li>
+            <li>Financial aid and award comparison</li>
+            <li>Interview preparation</li>
+            <li>Final enrollment decision support</li>
+            <li>Client portal access</li>
+          </ul>
+          <div class="svc-price">$5,000</div>
+        </div>
       </div>
     </div>
   </section>
@@ -471,14 +485,6 @@ a{color:inherit;}
           <div class="faq-a has-table">
             <p>I believe that access to quality college counseling should not be determined solely by a family's financial circumstances. To make my services more accessible, I offer a sliding-scale pricing model based on annual household income.
 
-Discovery Session: $75–$225
-
-Application Intensive: $950–$2,750
-
-Comprehensive Counseling: $1,750–$5,000
-
-Individual Consulting Services: Starting at $150 per hour, with reduced rates available for qualifying families.
-
 Flexible, interest-free payment plans are available for package-based services. A limited number of additional reduced-cost placements are available each year for families experiencing financial hardship.
 
 I also offer a complimentary 20-minute introductory consultation to discuss your student's needs, answer questions, and determine which level of support is the best fit for your family.</p>
@@ -524,19 +530,65 @@ I also offer a complimentary 20-minute introductory consultation to discuss your
                   </tr>
                 </tbody>
               </table>
-               <p>I believe that access to quality college counseling should not be determined solely by a family's financial circumstances. To make my services more accessible, I offer a sliding-scale pricing model based on annual household income.
-
-Discovery Session: $75–$225
-
-Application Intensive: $950–$2,750
-
-Comprehensive Counseling: $1,750–$5,000
-
-Individual Consulting Services: Starting at $150 per hour, with reduced rates available for qualifying families.
-
-Flexible, interest-free payment plans are available for package-based services. A limited number of additional reduced-cost placements are available each year for families experiencing financial hardship.
-
-I also offer a complimentary 20-minute introductory consultation to discuss your student's needs, answer questions, and determine which level of support is the best fit for your family.</p>
+            </div>
+          </div>
+        </div>
+                <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">What additional services do you offer?</span><span class="pm">+</span></button>
+          <div class="faq-a has-table">
+            <p>In addition to my core services, I offer standalone support for families who need help with a specific part of the process.</p>
+            <div class="table-wrap">
+              <table class="faq-table">
+                <caption>Standalone services and standard prices</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Standalone service</th>
+                    <th scope="col">Standard price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Financial aid strategy session</th>
+                    <td data-label="Standard price">$175</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FAFSA and CSS Profile guidance</th>
+                    <td data-label="Standard price">$200</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Financial aid award comparison</th>
+                    <td data-label="Standard price">$250</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Financial aid appeal guidance</th>
+                    <td data-label="Standard price">$250</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Scholarship search and strategy</th>
+                    <td data-label="Standard price">$300</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">College list development</th>
+                    <td data-label="Standard price">$450</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Personal statement coaching package</th>
+                    <td data-label="Standard price">$450</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mock admissions interview</th>
+                    <td data-label="Standard price">$125</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Additional college application support</th>
+                    <td data-label="Standard price">$250 per college</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">General hourly consulting</th>
+                    <td data-label="Standard price">$150/hour</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -574,8 +626,8 @@ I also offer a complimentary 20-minute introductory consultation to discuss your
           <ul class="about-creds rise d2">
             <li><strong>Experience</strong> — 8 years working in higher education with experience in financial aid, experiential learning, and fundraising</li>
             <li><strong>Education</strong> — B.A. in International Studies, Purdue University - May 2020
-                                            M.P.A., Concetration in Public Management, Indiana University-Bloomington - May 2023
-                                            Ed.D., Concetration in Higher Education, Northeastern University - Current</p>
+                                            M.P.A., Concentration in Public Management, Indiana University-Bloomington - May 2023
+                                            Ed.D., Concentration in Higher Education, Northeastern University - Current</p>
             </li>
           </ul>
         </div>
