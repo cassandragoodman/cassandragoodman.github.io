@@ -843,7 +843,7 @@ a{color:inherit;}
   // online booking: paste your Calendly or Google Calendar appointment link between the
   // quotation marks below. Every "Request a free consultation" button then switches to
   // "Book a free 20-minute consultation" and opens that link. Leave it empty until then.
-  var BOOKING_URL = "";
+  var BOOKING_URL = "https://calendly.com/goodman7-mit/free-consultation";
   if (BOOKING_URL){
     Array.prototype.forEach.call(document.querySelectorAll(".js-book"), function(a){
       a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener";
