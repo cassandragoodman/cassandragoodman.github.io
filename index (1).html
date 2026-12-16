@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassandra Goodman — Independent Educational Consultant</title>
+<meta name="description" content="Personalized, one-on-one guidance through the college search and application process — for students and families who want clarity over pressure.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#1a1a1a; --ink-soft:#33312c;
+  --gold:#b8860b; --gold-bright:#cd9a2a;
+  --muted:#6b6b6b; --muted-2:#8d8a82;
+  --hair:#e3e0d8; --hair-dark:#3a382f;
+  --paper:#ffffff; --canvas:#f2efe8; --canvas-2:#f8f6f0;
+  --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Montserrat',-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink); background:var(--canvas); line-height:1.7; font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
+}
+a{color:inherit;}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;}
+
+.eyebrow{ font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+.section{ max-width:var(--maxw); margin:0 auto; padding:112px 40px; scroll-margin-top:78px; }
+.section-head{ max-width:680px; margin-bottom:52px; }
+.section-head .eyebrow{ display:block; margin-bottom:14px; }
+.section-title{ font-family:'Cormorant Garamond',Georgia,serif; font-weight:500;
+  font-size:clamp(2rem,4.4vw,3.05rem); line-height:1.08; letter-spacing:.005em; }
+.section-lead{ margin-top:18px; color:var(--muted); font-weight:300; font-size:clamp(1rem,1.6vw,1.16rem); }
+
+.goldrule{ height:2px; background:var(--gold); width:0; transition:width 1100ms cubic-bezier(.16,.8,.2,1); }
+.reveal .goldrule{ width:var(--rw,150px); }
+.rise{ opacity:0; transform:translateY(22px); transition:opacity 900ms ease, transform 900ms cubic-bezier(.16,.8,.2,1); }
+.reveal .rise{ opacity:1; transform:none; }
+.reveal .rise.d1{transition-delay:90ms;} .reveal .rise.d2{transition-delay:180ms;}
+.reveal .rise.d3{transition-delay:270ms;} .reveal .rise.d4{transition-delay:360ms;}
+
+/* guideline — the signature gold thread that fills as you scroll */
+.guideline{ position:fixed; left:34px; top:0; bottom:0; width:1px; background:var(--hair); z-index:5; }
+.guideline-fill{ width:1px; background:var(--gold); position:relative; height:0; }
+.guideline-node{ position:absolute; left:50%; bottom:-4px; width:8px; height:8px; border-radius:50%;
+  background:var(--gold); transform:translateX(-50%); box-shadow:0 0 0 4px rgba(184,134,11,.14); }
+
+/* header */
+.header{ position:fixed; inset:0 0 auto 0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:18px 40px; border-bottom:1px solid transparent; transition:background .4s ease,border-color .4s ease,padding .4s ease; }
+.header.scrolled{ background:rgba(242,239,232,.92); backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid var(--hair); padding:13px 40px; }
+.brand{ display:flex; flex-direction:column; line-height:1; text-decoration:none; }
+.brand .bn{ font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:500; letter-spacing:.01em; }
+.brand .bt{ font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin-top:4px; }
+.nav{ display:flex; gap:30px; align-items:center; }
+.nav a{ white-space:nowrap; font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:500; text-decoration:none; color:var(--ink); position:relative; padding:4px 0; }
+.nav a::after{ content:''; position:absolute; left:0; bottom:-2px; height:1.5px; width:0; background:var(--gold); transition:width .26s ease; }
+.nav a:hover::after, .nav a:focus-visible::after, .nav a.active::after{ width:100%; }
+.nav a.cta{ border:1px solid var(--ink); padding:9px 18px; transition:background .22s ease,color .22s ease; }
+.nav a.cta::after{ display:none; }
+.nav a.cta:hover, .nav a.cta:focus-visible{ background:var(--ink); color:var(--canvas); }
+.menu-btn{ display:none; background:none; border:0; cursor:pointer; padding:8px; z-index:60; }
+.menu-btn span{ display:block; width:24px; height:1.6px; background:var(--ink); margin:5px 0; transition:transform .3s ease,opacity .3s ease; }
+.menu-btn.open span:nth-child(1){ transform:translateY(6.6px) rotate(45deg); }
+.menu-btn.open span:nth-child(2){ opacity:0; }
+.menu-btn.open span:nth-child(3){ transform:translateY(-6.6px) rotate(-45deg); }
+
+/* hero */
+.hero{ min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:140px 24px 90px; position:relative; }
+.plate{ max-width:760px; }
+.frame{ height:1px; background:var(--hair); margin:0 auto; max-width:340px; }
+.hero .eyebrow{ margin:26px 0 22px; display:block; }
+.hero-name{ font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2.9rem,9vw,5.7rem); line-height:.98; letter-spacing:.01em; }
+.hero-bar{ height:2.5px; background:var(--gold); margin:22px auto 18px; width:0; }
+.hero-tag{ font-size:clamp(10px,1.4vw,12.5px); letter-spacing:.26em; text-transform:uppercase; color:#555; }
+.hero-lead{ margin:46px auto 0; max-width:540px; font-weight:300; color:var(--ink-soft); font-size:clamp(1.02rem,1.9vw,1.22rem); line-height:1.65; }
+.hero-actions{ margin-top:38px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.btn{ display:inline-block; text-decoration:none; cursor:pointer; font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:600;
+  padding:14px 28px; border:1px solid var(--ink); background:transparent; color:var(--ink); transition:background .24s ease,color .24s ease,border-color .24s ease; }
+.btn-solid{ background:var(--ink); color:var(--canvas); }
+.btn-solid:hover, .btn-solid:focus-visible{ background:var(--gold); border-color:var(--gold); color:#fff; }
+.btn-ghost:hover, .btn-ghost:focus-visible{ background:var(--ink); color:var(--canvas); }
+.scroll-hint{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); }
+
+@keyframes riseIn{ from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+@keyframes barDraw{ from{width:0} to{width:var(--bw,280px)} }
+.hero .anim{ opacity:0; animation:riseIn .9s cubic-bezier(.16,.8,.2,1) forwards; }
+.hero .a1{animation-delay:.15s;} .hero .a2{animation-delay:.35s;} .hero .a3{animation-delay:.85s;}
+.hero .a4{animation-delay:1.05s;} .hero .a5{animation-delay:1.25s;} .hero .a6{animation-delay:1.45s;}
+.hero-bar.anim{ animation:barDraw 1s cubic-bezier(.16,.8,.2,1) forwards; animation-delay:.6s; opacity:1; }
+
+/* approach */
+.approach{ background:var(--paper); }
+.approach-grid{ display:grid; grid-template-columns:1fr 1.15fr; gap:64px; align-items:start; }
+.approach-body p{ color:var(--ink-soft); font-weight:300; font-size:1.06rem; margin-bottom:20px; }
+.approach-body p.lead-line{ color:var(--ink); font-weight:400; }
+.pull{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(1.5rem,3vw,2.05rem); line-height:1.3; color:var(--ink); }
+.pull .em{ color:var(--gold); font-style:normal; }
+
+/* services */
+.services-grid{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--hair); }
+.svc{ border-bottom:1px solid var(--hair); border-right:1px solid var(--hair); display:flex; flex-direction:column; }
+.svc:nth-child(3n){ border-right:0; }
+.svc-head{ width:100%; text-align:left; background:none; border:0; cursor:pointer; padding:40px 32px 22px; font:inherit; color:inherit; transition:background .3s ease; }
+.svc-head:hover{ background:var(--canvas-2); }
+.svc .n{ font-family:'Cormorant Garamond',serif; font-size:15px; color:var(--gold); letter-spacing:.04em; }
+.svc h3{ font-family:'Cormorant Garamond',serif; font-weight:500; font-size:1.7rem; margin:12px 0 4px; line-height:1.15; }
+.svc .meta{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted-2); font-weight:600; margin-bottom:16px; }
+.svc p{ font-size:.97rem; font-weight:300; color:var(--muted); }
+.svc-toggle{ display:flex; align-items:center; gap:8px; margin-top:18px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--ink); }
+.svc-toggle .lbl-open{ display:none; } .svc.open .svc-toggle .lbl-shut{ display:none; } .svc.open .svc-toggle .lbl-open{ display:inline; }
+.svc-toggle .pm{ display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; border:1px solid var(--gold); color:var(--gold); border-radius:50%; font-size:13px; line-height:1; transition:transform .3s ease,background .3s ease,color .3s ease; }
+.svc.open .svc-toggle .pm{ transform:rotate(45deg); background:var(--gold); color:#fff; }
+.svc-panel{ overflow:hidden; max-height:0; transition:max-height .42s cubic-bezier(.16,.8,.2,1); }
+.svc.open .svc-panel{ max-height:340px; }
+.svc-panel ul{ list-style:none; padding:0 32px 36px; }
+.svc-panel li{ position:relative; padding:7px 0 7px 20px; font-size:.93rem; font-weight:300; color:var(--ink-soft); border-top:1px solid var(--hair); }
+.svc-panel li:first-child{ border-top:0; }
+/* service cards with details always visible */
+.svc-static{ display:flex; flex-direction:column; flex:1; padding:40px 32px 36px; }
+.svc-static ul{ list-style:none; padding:0; margin:8px 0 28px; }
+.svc-static li{ position:relative; padding:7px 0 7px 20px; font-size:.93rem; font-weight:300; color:var(--ink-soft); border-top:1px solid var(--hair); }
+.svc-static li:first-child{ border-top:0; }
+.svc-static li::before{ content:''; position:absolute; left:0; top:16px; width:7px; height:1.5px; background:var(--gold); }
+.svc-price{ margin-top:auto; padding-top:20px; border-top:1px solid var(--gold); font-family:'Cormorant Garamond',Georgia,serif; font-size:2.2rem; font-weight:500; line-height:1; color:var(--ink); }
+.svc-panel li::before{ content:''; position:absolute; left:0; top:16px; width:7px; height:1.5px; background:var(--gold); }
+
+/* ===== batch 1: hero headline, credibility, pricing, financial aid, audience ===== */
+.hero-headline{ font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2.3rem,6.4vw,4.2rem); line-height:1.08; letter-spacing:.005em; }
+.hero-headline em{ color:var(--gold); font-style:italic; }
+.hero-tag{ margin-top:2px; }
+.cred{ background:var(--canvas-2); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+.cred-inner{ max-width:var(--maxw); margin:0 auto; padding:38px 40px; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+.cred-item{ text-align:center; }
+.cred-item .k{ font-size:2.2rem; font-weight:500; line-height:1; }
+.cred-item .k .em{ color:var(--gold); }
+.cred-item .v{ margin-top:10px; font-size:.85rem; font-weight:300; color:var(--muted); line-height:1.5; }
+.svc-for{ margin:2px 0 14px; font-size:.97rem; font-weight:300; color:var(--muted); }
+.svc-price{ font-size:2rem; }
+.svc-price-note{ display:block; margin-top:8px; font-family:'Montserrat',-apple-system,Segoe UI,Roboto,sans-serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-2); font-weight:600; line-height:1.4; }
+.pricing{ margin-top:72px; max-width:860px; scroll-margin-top:90px; }
+.pricing-title{ font-size:1.7rem; font-weight:500; line-height:1.2; }
+.pricing-lead{ margin:10px 0 26px; max-width:640px; font-size:.97rem; font-weight:300; color:var(--muted); }
+.pricing .table-wrap{ padding:0; }
+.aid{ background:var(--paper); }
+.aid-grid{ display:grid; grid-template-columns:1fr 1.1fr; gap:64px; align-items:start; }
+.aid-lead{ margin-top:24px; max-width:420px; font-size:1.06rem; font-weight:300; color:var(--ink-soft); }
+.aid-list{ list-style:none; padding:0; border-top:1px solid var(--hair); }
+.aid-list li{ display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:16px 0; border-bottom:1px solid var(--hair); font-size:.97rem; font-weight:300; color:var(--ink-soft); }
+.aid-list .p{ flex:0 0 auto; font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem; font-weight:500; color:var(--ink); }
+.aid-note{ margin:18px 0 26px; font-size:.88rem; font-weight:300; color:var(--muted); }
+.aid-note a{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.faq-a a{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.intake-panel .alt-link{ margin-top:14px; font-size:.9rem; }
+.intake-panel .alt-link a{ color:#d9d4c8; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.aud-grid{ row-gap:46px; }
+
+/* process */
+.process{ background:var(--canvas-2); }
+.steps{ position:relative; }
+.steps::before{ content:''; position:absolute; left:11px; top:8px; bottom:8px; width:1px; background:var(--hair); }
+.step{ position:relative; padding:0 0 38px 56px; }
+.step:last-child{ padding-bottom:0; }
+.step .dotmark{ position:absolute; left:4px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--canvas-2); border:2px solid var(--gold); }
+.step .num{ font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--gold); letter-spacing:.1em; }
+.step h3{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.5rem; margin:2px 0 8px; }
+.step p{ font-size:.97rem; font-weight:300; color:var(--muted); max-width:560px; }
+
+/* audience */
+.audience{ background:var(--paper); }
+.aud-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+.aud-item .k{ font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:500; line-height:1; }
+.aud-item .k .em{ color:var(--gold); }
+.aud-item .v{ margin-top:12px; font-size:.95rem; font-weight:300; color:var(--muted); }
+
+/* testimonials */
+.testi{ background:var(--canvas-2); }
+.testi .section{ text-align:center; }
+.testi .eyebrow{ display:block; margin-bottom:30px; }
+.testi-quote{ font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(1.5rem,3.4vw,2.3rem); line-height:1.34; color:var(--ink); max-width:760px; margin:0 auto; min-height:2.7em; transition:opacity .5s ease; }
+.testi-quote.fade{ opacity:0; }
+.testi-quote .mark{ color:var(--gold); }
+.testi-attr{ margin-top:26px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted-2); font-weight:600; transition:opacity .5s ease; }
+.testi-attr.fade{ opacity:0; }
+.testi-dots{ display:flex; gap:10px; justify-content:center; margin-top:34px; }
+.testi-dots button{ width:8px; height:8px; border-radius:50%; border:1px solid var(--gold); background:transparent; padding:0; cursor:pointer; transition:background .3s ease; }
+.testi-dots button.on{ background:var(--gold); }
+.placeholder-flag{ display:inline-block; margin-top:30px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#a13226; background:#faece9; border:1px solid #eccfc9; padding:6px 12px; }
+
+/* faq */
+.faq{ background:var(--paper); }
+.faq-list{ border-top:1px solid var(--hair); max-width:860px; }
+.faq-item{ border-bottom:1px solid var(--hair); }
+.faq-q{ width:100%; text-align:left; background:none; border:0; cursor:pointer; font:inherit; color:inherit;
+  display:flex; justify-content:space-between; align-items:center; gap:24px; padding:26px 4px; }
+.faq-q span.q{ font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:500; line-height:1.25; }
+.faq-q .pm{ flex:0 0 auto; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--gold); color:var(--gold); border-radius:50%; font-size:15px; transition:transform .32s ease,background .32s ease,color .32s ease; }
+.faq-item.open .faq-q .pm{ transform:rotate(45deg); background:var(--gold); color:#fff; }
+.faq-a{ overflow:hidden; max-height:0; transition:max-height .42s cubic-bezier(.16,.8,.2,1); }
+.faq-item.open .faq-a{ max-height:320px; }
+.faq-a p{ padding:0 4px 28px; color:var(--ink-soft); font-weight:300; font-size:1.02rem; max-width:720px; }
+  
+/* faq pricing table (scoped so it never affects other tables) */
+.faq-item.open .faq-a.has-table{ max-height:1400px; }
+.faq-a.has-table p{ padding-bottom:18px; }
+.table-wrap{ padding:0 4px 32px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.faq-table{ width:100%; border-collapse:collapse; border-top:1px solid var(--hair); font-size:.95rem; }
+.faq-table caption{ text-align:left; padding:0 0 14px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted-2); font-weight:600; }
+.faq-table th, .faq-table td{ padding:16px 18px 16px 0; text-align:left; vertical-align:top; border-bottom:1px solid var(--hair); }
+.faq-table thead th{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600; border-bottom:1px solid var(--gold); }
+.faq-table tbody th{ font-weight:500; color:var(--ink); }
+.faq-table tbody th small{ display:block; margin-top:2px; font-size:.85rem; font-weight:300; color:var(--muted); }
+.faq-table td{ font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem; font-weight:500; color:var(--ink); }
+.faq-table tbody tr:hover{ background:var(--canvas-2); }
+.table-note{ margin-top:14px; font-size:.85rem; font-weight:300; color:var(--muted); max-width:720px; }
+
+/* about */
+.about{ background:var(--canvas-2); }
+.about-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; align-items:start; }
+.about-portrait{ position:relative; }
+.portrait-frame{ position:relative; aspect-ratio:4/5; background:var(--canvas);
+  border:1px solid var(--hair); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.portrait-frame::after{ content:''; position:absolute; inset:12px; border:1px solid var(--gold); opacity:.35; pointer-events:none; }
+.portrait-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.portrait-ph{ text-align:center; padding:24px; }
+.portrait-ph .mono{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.5rem; color:var(--muted-2); }
+.portrait-ph .note{ margin-top:10px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2); }
+.about-body p{ color:var(--ink-soft); font-weight:300; font-size:1.06rem; margin-bottom:20px; }
+.about-body p.lead-line{ color:var(--ink); font-weight:400; }
+.about-sign{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.7rem; color:var(--ink); margin-top:6px; }
+.about-creds{ list-style:none; padding:0; margin:34px 0 0; border-top:1px solid var(--hair); }
+.about-creds li{ position:relative; padding:14px 0 14px 22px; border-bottom:1px solid var(--hair);
+  font-size:.95rem; font-weight:300; color:var(--ink-soft); }
+.about-creds li::before{ content:''; position:absolute; left:0; top:22px; width:9px; height:1.5px; background:var(--gold); }
+.about-creds li strong{ font-weight:500; color:var(--ink); }
+.about-creds .edu-list{ list-style:none; padding:0; margin:10px 0 0; }
+.about-creds .edu-list li{ border-bottom:0; padding:5px 0 5px 22px; }
+.about-creds .edu-list li::before{ top:15px; }
+
+/* contact */
+.contact{ background:var(--ink); color:#f4f1ea; }
+.contact .section{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+.contact .eyebrow{ color:var(--gold-bright); display:block; margin-bottom:14px; }
+.contact h2{ font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2rem,4.4vw,3rem); line-height:1.05; color:#fff; }
+.contact .c-bar{ height:2px; width:90px; background:var(--gold); margin:22px 0; }
+.contact .c-lead{ color:#d9d4c8; font-weight:300; font-size:1.06rem; max-width:420px; }
+.contact .c-email{ display:inline-block; margin-top:26px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.5rem;
+  color:#fff; text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:3px; transition:color .24s ease; }
+.contact .c-email:hover, .contact .c-email:focus-visible{ color:var(--gold-bright); }
+.intake-panel{ max-width:420px; }
+.intake-panel .intake-lead{ color:#d9d4c8; font-weight:300; font-size:1.06rem; margin-bottom:26px; }
+.intake-panel .cta-btn{ display:inline-block; text-decoration:none; border:1px solid var(--gold); background:var(--gold); color:#fff; padding:14px 30px;
+  font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:600; cursor:pointer; transition:background .24s ease,color .24s ease; }
+.intake-panel .cta-btn:hover, .intake-panel .cta-btn:focus-visible{ background:transparent; color:var(--gold-bright); }
+.intake-panel .hint{ margin-top:16px; font-size:11px; color:#8b8676; line-height:1.6; }
+
+/* footer */
+.footer{ background:var(--ink); color:#8b8676; }
+.footer-inner{ max-width:var(--maxw); margin:0 auto; padding:26px 40px; border-top:1px solid var(--hair-dark);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:11px; letter-spacing:.08em; }
+.footer-inner a{ color:#b3ae9e; text-decoration:none; }
+.footer-inner a:hover{ color:var(--gold-bright); }
+
+:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+/* if JS is unavailable, never hide content */
+.no-js .rise{ opacity:1 !important; transform:none !important; }
+.no-js .goldrule{ width:var(--rw,150px) !important; }
+.no-js .hero-bar{ width:280px !important; }
+.no-js .guideline{ display:none; }
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .rise,.goldrule{ transition:none !important; opacity:1 !important; transform:none !important; }
+  .hero .anim{ animation:none !important; opacity:1 !important; }
+  .hero-bar.anim{ animation:none !important; width:var(--bw,280px) !important; }
+}
+
+/* collapse the nav into the menu button on tablets and small laptops (8 links no longer fit in a row) */
+@media (max-width:1220px){
+  .nav{ position:fixed; inset:0 0 0 auto; width:min(78%,320px); flex-direction:column; align-items:flex-start; justify-content:center;
+    gap:26px; background:var(--canvas); padding:40px; transform:translateX(100%); transition:transform .36s cubic-bezier(.16,.8,.2,1); box-shadow:-20px 0 60px rgba(0,0,0,.08); }
+  .nav.open{ transform:translateX(0); }
+  .nav a{ font-size:15px; }
+  .menu-btn{ display:block; }
+}
+@media (max-width:900px){
+  .guideline{ display:none; }
+  .approach-grid{ grid-template-columns:1fr; gap:36px; }
+  .about-grid{ grid-template-columns:1fr; gap:40px; }
+  .about-portrait{ max-width:360px; }
+  .services-grid{ grid-template-columns:1fr; }
+  .svc{ border-right:0; }
+  .svc.open .svc-panel{ max-height:380px; }
+  .aud-grid{ grid-template-columns:1fr; gap:26px; }
+  .aid-grid{ grid-template-columns:1fr; gap:36px; }
+  .cred-inner{ grid-template-columns:repeat(2,1fr); padding:32px 28px; }
+  .contact .section{ grid-template-columns:1fr; gap:44px; }
+}
+@media (max-width:680px){
+  .section{ padding:74px 24px; }
+  .header{ padding:14px 22px; } .header.scrolled{ padding:12px 22px; }
+  .cred-inner{ padding:28px 24px; gap:22px; }
+  .cred-item .k{ font-size:1.8rem; }
+  .pricing{ margin-top:56px; }
+  
+/* pricing table: stack each income band into its own block on phones */
+  .faq-table caption{ display:block; width:100%; }
+  .faq-table thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .faq-table, .faq-table tbody, .faq-table tr, .faq-table th, .faq-table td{ display:block; }
+  .faq-table tbody tr{ padding:16px 0; border-bottom:1px solid var(--hair); }
+  .faq-table th, .faq-table td{ border-bottom:0; padding:0; }
+  .faq-table tbody th{ margin-bottom:8px; }
+  .faq-table td{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:6px 0; font-size:1.25rem; }
+  .faq-table td::before{ content:attr(data-label); font-family:'Montserrat',-apple-system,Segoe UI,Roboto,sans-serif; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2); font-weight:600; }}
+</style>
+</head>
+<body class="no-js">
+
+<!-- guideline -->
+<div class="guideline" aria-hidden="true"><div class="guideline-fill" id="glFill"><span class="guideline-node"></span></div></div>
+
+<!-- header -->
+<header class="header" id="header">
+  <a class="brand" href="#top">
+    <span class="bn">Cassandra Goodman</span>
+    <span class="bt">Independent Educational Consultant</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#approach">Approach</a>
+    <a href="#services">Services</a>
+    <a href="#financial-aid">Financial Aid</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a href="#about">About</a>
+    <a href="https://portal-nu-hazel.vercel.app" target="_blank" rel="noopener">Client Portal</a>
+    <a href="#contact" class="cta">Get in touch</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero" id="hero">
+    <div class="plate">
+      <div class="anim a1"><div class="frame"></div></div>
+      <span class="eyebrow anim a1">Guiding students to the right fit</span>
+      <h1 class="hero-headline anim a2">College guidance that fits your student <em>and</em> your family&rsquo;s budget</h1>
+      <div class="hero-bar anim" style="--bw:280px;"></div>
+      <div class="hero-tag anim a3">Cassandra Goodman &middot; Independent Educational Consultant</div>
+      <div class="anim a4"><div class="frame" style="margin-top:26px;"></div></div>
+      <p class="hero-lead anim a5">One-on-one admissions and financial aid guidance for students and families, with sliding-scale pricing based on household income.</p>
+      <div class="hero-actions anim a6">
+        <a href="#contact" class="btn btn-solid js-book">Request a free 20-minute consultation</a>
+        <a href="#services" class="btn btn-ghost">Explore services</a>
+      </div>
+    </div>
+    <span class="scroll-hint">Scroll</span>
+  </section>
+
+  <!-- credibility -->
+  <section class="cred" aria-label="Credentials">
+    <div class="cred-inner">
+      <div class="cred-item"><div class="k serif">8 <span class="em">years</span></div><div class="v">in higher education: financial aid, experiential learning, and fundraising</div></div>
+      <div class="cred-item"><div class="k serif">20<span class="em">+</span></div><div class="v">scholarships and grants earned</div></div>
+      <div class="cred-item"><div class="k serif">M.P.A.</div><div class="v">Indiana University&ndash;Bloomington</div></div>
+      <div class="cred-item"><div class="k serif">Ed.D.</div><div class="v">Northeastern University (in progress)</div></div>
+    </div>
+  </section>
+
+  <!-- approach -->
+  <section class="approach">
+    <div class="section js-reveal" id="approach">
+      <div class="approach-grid">
+        <div>
+          <span class="eyebrow rise" style="display:block;margin-bottom:14px;">The approach</span>
+          <h2 class="section-title rise">A plan for<br>your future </h2>
+          <div class="goldrule rise d1" style="--rw:120px;margin-top:24px;"></div>
+        </div>
+        <div class="approach-body">
+          <p class="lead-line rise">No two students take the same path after graduation and for rural students, 
+            the standard playbook rarely fits. Good guidance starts with knowing the unique capacities of the student in front of you. The key focus is on their needs, their interests, 
+            their strengths, their lifestyle, and understanding what "the right fit" actually means once cost is part of the equation.</p>
+          <p class="rise d1">The result is a process that establishes a plan early:
+            a balanced college list, an authentic story, and deadlines that arrive without the panic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section class="section js-reveal" id="services">
+    <div class="section-head">
+      <span class="eyebrow rise">What I offer</span>
+      <h2 class="section-title rise" style="margin-top:14px;">Ways to work together</h2>
+      <div class="goldrule rise d1" style="--rw:150px;margin-top:22px;"></div>
+      <p class="section-lead rise d1">From a single strategy session to a full partnership, my support is scaled
+        to where a student is and how much help they want. Here's what's included in each, with fees based on household income.</p>
+    </div>
+    <div class="services-grid rise d1">
+      <div class="svc">
+        <div class="svc-static">
+          <div class="n">i.</div>
+          <h3>Discovery Session</h3>
+          <p class="svc-for">For families who aren't sure where to begin.</p>
+          <ul>
+            <li>60–90-minute consultation</li>
+            <li>Student profile assessment</li>
+            <li>Preliminary college recommendations</li>
+            <li>Personalized action plan</li>
+            <li>Recommended application timeline</li>
+          </ul>
+          <div class="svc-price">$75–$225<span class="svc-price-note">Sliding scale by household income</span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="svc-static">
+          <div class="n">ii.</div>
+          <h3>Application Intensive</h3>
+          <p class="svc-for">For students preparing their college applications.</p>
+          <ul>
+            <li>Up to eight colleges</li>
+            <li>Six individual counseling meetings</li>
+            <li>College list development</li>
+            <li>Personal statement guidance</li>
+            <li>Supplemental essay feedback</li>
+            <li>Application review</li>
+            <li>Deadline management and client portal access</li>
+          </ul>
+          <div class="svc-price">$950–$2,750<span class="svc-price-note">Sliding scale by household income</span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="svc-static">
+          <div class="n">iii.</div>
+          <h3>Comprehensive Counseling</h3>
+          <p class="svc-for">For families seeking support throughout the year.</p>
+          <ul>
+            <li>Up to 12 colleges</li>
+            <li>Regular individual counseling meetings</li>
+            <li>Academic and extracurricular planning</li>
+            <li>College research and application strategy</li>
+            <li>Essay guidance and feedback</li>
+            <li>Scholarship search strategy</li>
+            <li>Financial aid and award comparison</li>
+            <li>Interview preparation</li>
+            <li>Final enrollment decision support</li>
+            <li>Client portal access</li>
+          </ul>
+          <div class="svc-price">$1,750–$5,000<span class="svc-price-note">Sliding scale by household income</span></div>
+        </div>
+      </div>
+    </div>
+      <div class="pricing rise d1" id="pricing">
+        <h3 class="pricing-title serif">Sliding-scale fees by household income</h3>
+        <p class="pricing-lead">Fees for each package are based on annual household income, so cost is never the reason a student goes without guidance. Flexible, interest-free payment plans are available for package-based services.</p>
+        <div class="table-wrap">
+    <table class="faq-table">
+      <caption>Sliding-scale fees by household income</caption>
+      <thead>
+        <tr>
+          <th scope="col">Household income</th>
+          <th scope="col">Discovery Session</th>
+          <th scope="col">Application Intensive</th>
+          <th scope="col">Comprehensive Counseling</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Income Band 1<small>Under $50,000</small></th>
+          <td data-label="Discovery Session">$75</td>
+          <td data-label="Application Intensive">$950</td>
+          <td data-label="Comprehensive Counseling">$1,750</td>
+        </tr>
+        <tr>
+          <th scope="row">Income Band 2<small>$50,000-$74,999</small></th>
+          <td data-label="Discovery Session">$100</td>
+          <td data-label="Application Intensive">$1,350</td>
+          <td data-label="Comprehensive Counseling">$2,500</td>
+        </tr>
+        <tr>
+          <th scope="row">Income Band 3<small>$75,000-$99,999</small></th>
+          <td data-label="Discovery Session">$150</td>
+          <td data-label="Application Intensive">$1,850</td>
+          <td data-label="Comprehensive Counseling">$3,500</td>
+        </tr>
+        <tr>
+          <th scope="row">Income Band 4<small>$100,000-$150,000</small></th>
+          <td data-label="Discovery Session">$175</td>
+          <td data-label="Application Intensive">$2,300</td>
+          <td data-label="Comprehensive Counseling">$4,250</td>
+        </tr>
+        <tr>
+          <th scope="row">Income Band 5<small>Above $150,000</small></th>
+          <td data-label="Discovery Session">$225</td>
+          <td data-label="Application Intensive">$2,750</td>
+          <td data-label="Comprehensive Counseling">$5,000</td> 
+        </tr>
+      </tbody>
+    </table>
+  </div>
+      </div>
+  </section>
+
+  <!-- financial aid -->
+  <section class="aid">
+    <div class="section js-reveal" id="financial-aid">
+      <div class="aid-grid">
+        <div>
+          <span class="eyebrow rise" style="display:block;margin-bottom:14px;">Beyond admissions</span>
+          <h2 class="section-title rise">Getting into college is only half the equation.</h2>
+          <div class="goldrule rise d1" style="--rw:120px;margin-top:24px;"></div>
+          <p class="aid-lead rise d1">Finding a college your family can afford is just as important as finding one where your student belongs.</p>
+        </div>
+        <div class="aid-panel rise d1">
+          <ul class="aid-list">
+            <li><span>Financial aid strategy session</span><span class="p">$175</span></li>
+            <li><span>FAFSA and CSS Profile guidance</span><span class="p">$200</span></li>
+            <li><span>Financial aid award comparison</span><span class="p">$250</span></li>
+            <li><span>Financial aid appeal guidance</span><span class="p">$250</span></li>
+            <li><span>Scholarship search and strategy</span><span class="p">$300</span></li>
+          </ul>
+          <p class="aid-note">Offered on their own &mdash; no package required. More standalone services are listed in the <a href="#faq">FAQ</a>.</p>
+          <a class="btn btn-solid js-book" href="#contact">Request a free 20-minute consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- process -->
+  <section class="process">
+    <div class="section js-reveal" id="process">
+      <div class="section-head">
+        <span class="eyebrow rise">How it works</span>
+        <h2 class="section-title rise" style="margin-top:14px;">From first conversation to final choice</h2>
+        <div class="goldrule rise d1" style="--rw:150px;margin-top:22px;"></div>
+      </div>
+      <div class="steps">
+        <div class="step rise d1"><span class="dotmark"></span><div class="num">01</div><h3>Discovery</h3>
+          <p>Get to know the student — interests, strengths, goals, and what fit really means for them.</p></div>
+        <div class="step rise d2"><span class="dotmark"></span><div class="num">02</div><h3>Building the list</h3>
+          <p>A researched, balanced set of best-fit schools across reach, target, and likely.</p></div>
+        <div class="step rise d3"><span class="dotmark"></span><div class="num">03</div><h3>Applications and essays</h3>
+          <p>Shape an authentic story and manage essays, deadlines, and application development.</p></div>
+        <div class="step rise d4"><span class="dotmark"></span><div class="num">04</div><h3>Decisions</h3>
+          <p>Compare offers and aid, weigh fit, and choose the next four years with confidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- audience -->
+  <section class="audience">
+    <div class="section js-reveal">
+      <div class="section-head" style="margin-bottom:42px;">
+        <span class="eyebrow rise">Who I work with</span>
+        <h2 class="section-title rise" style="margin-top:14px;">Students and families, every step</h2>
+        <div class="goldrule rise d1" style="--rw:130px;margin-top:22px;"></div>
+        <p class="section-lead rise d1">Rural students are at the heart of my practice, and I welcome students from every background.</p>
+      </div>
+      <div class="aud-grid">
+        <div class="aud-item rise"><div class="k serif"><span class="em">Rural</span> students</div>
+          <div class="v">Navigate opportunities beyond their local communities.</div></div>
+        <div class="aud-item rise d1"><div class="k serif"><span class="em">First-generation</span> students</div>
+          <div class="v">Understand an unfamiliar college admissions process.</div></div>
+        <div class="aud-item rise d2"><div class="k serif">Grades&nbsp;<span class="em">9–12</span></div>
+          <div class="v">Early planning through senior-year applications, at whatever stage a family joins.</div></div>
+        <div class="aud-item rise"><div class="k serif"><span class="em">Graduate</span></div>
+          <div class="v">Current college students developing a plan for applying to any graduate program in the U.S. (MBA, MD, PhD, etc).</div></div>
+        <div class="aud-item rise d1"><div class="k serif"><span class="em">Cost-conscious</span> families</div>
+          <div class="v">Make informed financial decisions about college.</div></div>
+        <div class="aud-item rise d2"><div class="k serif">U.S.&nbsp;&amp;&nbsp;<span class="em">International</span></div>
+          <div class="v">Domestic and international students navigating U.S. admissions with confidence.</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- faq -->
+  <section class="faq">
+    <div class="section js-reveal" id="faq">
+      <div class="section-head">
+        <span class="eyebrow rise">Good questions</span>
+        <h2 class="section-title rise" style="margin-top:14px;">Frequently asked</h2>
+        <div class="goldrule rise d1" style="--rw:130px;margin-top:22px;"></div>
+      </div>
+      <div class="faq-list rise d1">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">When should we start working together?</span><span class="pm">+</span></button>
+          <div class="faq-a"><p>Earlier gives us more room, but it is never too late to start. Sophomore or early junior year leaves time for thoughtful planning for students interested in top 50 institutions with highly selective admissions. However, focused help is still very possible in the fall of senior year. We start wherever you are.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">What's included, and how are meetings structured?</span><span class="pm">+</span></button>
+          <div class="faq-a"><p>It depends on the service. A Discovery Session is a single focused meeting; the Application Intensive is project-based around senior-year applications; and Comprehensive Counseling is an ongoing partnership with regular check-ins. We'll match the level of support to what your student actually needs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">Can you guarantee admission to a specific school?</span><span class="pm">+</span></button>
+          <div class="faq-a"><p>No. You should be cautious of anyone who makes this promise. Professional associations do not sanction admission guarantees. What I can promise is honest guidance, a strong and authentic application, and a balanced list that gives your student real options.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">Do you meet in person or online?</span><span class="pm">+</span></button>
+          <div class="faq-a"><p>Both. Most families work with me over video, which keeps scheduling flexible. In-person meetings are available when possible.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">Why should we work with you?</span><span class="pm">+</span></button>
+          <div class="faq-a"><p> My focus is on presenting the whole student through unique storytelling. While GPA and test scores matter, passion is often the deciding factor between an acceptance or a rejection when two similar students apply for the same program. Therefore, I emphasize the "why" in my counseling practice.</p></div>
+         </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">How much do your services cost?</span><span class="pm">+</span></button>
+          <div class="faq-a has-table">
+            <p>I believe that access to quality college counseling should not be determined solely by a family's financial circumstances. To make my services more accessible, I offer a sliding-scale pricing model based on annual household income.</p>
+            <p>Flexible, interest-free payment plans are available for package-based services. A limited number of additional reduced-cost placements are available each year for families experiencing financial hardship.</p>
+            <p>I also offer a complimentary 20-minute introductory consultation to discuss your student's needs, answer questions, and determine which level of support is the best fit for your family.</p>
+            <p>You can see the full fee table by household income in the <a href="#pricing">Services section</a>.</p>
+
+          </div>
+        </div>
+                <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">What additional services do you offer?</span><span class="pm">+</span></button>
+          <div class="faq-a has-table">
+            <p>In addition to my core services, I offer standalone support for families who need help with a specific part of the process.</p>
+            <div class="table-wrap">
+              <table class="faq-table">
+                <caption>Standalone services and standard prices</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Standalone service</th>
+                    <th scope="col">Standard price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Financial aid strategy session</th>
+                    <td data-label="Standard price">$175</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FAFSA and CSS Profile guidance</th>
+                    <td data-label="Standard price">$200</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Financial aid award comparison</th>
+                    <td data-label="Standard price">$250</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Financial aid appeal guidance</th>
+                    <td data-label="Standard price">$250</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Scholarship search and strategy</th>
+                    <td data-label="Standard price">$300</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">College list development</th>
+                    <td data-label="Standard price">$450</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Personal statement coaching package</th>
+                    <td data-label="Standard price">$450</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mock admissions interview</th>
+                    <td data-label="Standard price">$125</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Additional college application support</th>
+                    <td data-label="Standard price">$250 per college</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">General hourly consulting</th>
+                    <td data-label="Standard price">$150/hour</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span class="q serif">How do we get started?</span><span class="pm">+</span></button>
+          <div class="faq-a"><p>Open the intake form below, or send a quick email with your student's grade and where you are in the process. I'll follow up to set up a first conversation.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="about">
+    <div class="section js-reveal" id="about">
+      <div class="section-head">
+        <span class="eyebrow rise">About me</span>
+        <h2 class="section-title rise" style="margin-top:14px;">Who you'll be working with</h2>
+        <div class="goldrule rise d1" style="--rw:130px;margin-top:22px;"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-portrait rise">
+          <div class="portrait-frame">
+            <img src="new-headshot.jpeg" alt="Cassandra Goodman">
+            <div class="portrait-ph">
+            </div>
+          </div>
+        </div>
+        <div class="about-body">
+          <p class="lead-line rise">I'm Cassandra Goodman, an independent educational consultant who helps
+            students and families navigate the college search and application process.</p>
+          <p class="rise d1">Over the course of my education, I have received over 20 scholarships and grants which paid for my tuition and living expenses. As I have worked in education, I have had the opportunity to sit on the other side of table and evaluate student applications for scholarships, fellowships, and start up incubators. Through these experiences, I have learned that one of the most critical skills you can learn is how to tell your story. I believe the best guidance
+            is personal, honest, and built around the individual in front of me. My counseling leans into exploring what makes someone unique rather than relying only on the numbers.  </p>
+          <p class="about-sign rise d1">— Cassandra</p>
+                   <ul class="about-creds rise d2">
+            <li><strong>Experience</strong> — 8 years working in higher education with experience in financial aid, experiential learning, and fundraising</li>
+            <li><strong>Education</strong>
+              <ul class="edu-list">
+                <li>B.A. in International Studies, Purdue University — May 2020</li>
+                <li>M.P.A., Concentration in Public Management, Indiana University-Bloomington — May 2023</li>
+                <li>Ed.D., Concentration in Higher Education, Northeastern University — Current</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="contact" id="contact">
+    <div class="section js-reveal">
+      <div class="rise">
+        <span class="eyebrow">Let's begin</span>
+        <h2 class="serif">Tell me about<br>your student</h2>
+        <div class="c-bar"></div>
+        <p class="c-lead">Share where you are in the process and what you're hoping for.
+          I'll follow up to set up a first conversation.</p>
+        <a class="c-email" href="mailto:cassandragoodman77@gmail.com">cassandragoodman77@gmail.com</a>
+      </div>
+      <div class="intake-panel rise d1">
+        <p class="intake-lead">Start with a free 20-minute consultation to talk through your student's needs and which level of support fits your family.</p>
+        <a class="cta-btn js-book" href="https://forms.gle/ADfXXuqTASbfL2KT9" target="_blank" rel="noopener">Request a free 20-minute consultation</a>
+        <p class="alt-link" id="bookAlt" hidden><a href="https://forms.gle/ADfXXuqTASbfL2KT9" target="_blank" rel="noopener">Or fill out the intake form</a></p>
+        <p class="hint">Opens in a new tab · takes a few minutes. Prefer email? Write to cassandragoodman77@gmail.com directly.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span id="yr"></span> Cassandra Goodman · Independent Educational Consultant</span>
+    <a href="mailto:cassandragoodman77@gmail.com">cassandragoodman77@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.body.classList.remove("no-js");
+
+  // year
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // header scroll state
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  // mobile nav
+  var btn = document.getElementById("menuBtn");
+  var nav = document.getElementById("nav");
+  function setMenu(open){
+    nav.classList.toggle("open", open);
+    btn.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  btn.addEventListener("click", function(){ setMenu(!nav.classList.contains("open")); });
+  Array.prototype.forEach.call(nav.querySelectorAll("a"), function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+
+  // guideline fill by scroll progress
+  var glFill = document.getElementById("glFill");
+  function onProgress(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    glFill.style.height = (p * 100) + "%";
+  }
+  onProgress();
+  window.addEventListener("scroll", onProgress, {passive:true});
+  window.addEventListener("resize", onProgress);
+
+  // reveal on scroll
+  var blocks = document.querySelectorAll(".js-reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(blocks, function(b){ b.classList.add("reveal"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("reveal"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15, rootMargin:"0px 0px -8% 0px"});
+    Array.prototype.forEach.call(blocks, function(b){ io.observe(b); });
+  }
+
+  // active nav link
+  var sectionIds = ["approach","services","financial-aid","process","faq","about","contact"];
+  if ("IntersectionObserver" in window) {
+    var navLinks = {};
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function(a){
+      var href = a.getAttribute("href"); if (href) navLinks[href.slice(1)] = a;
+    });
+    var ioActive = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          for (var k in navLinks){ navLinks[k].classList.remove("active"); }
+          if (navLinks[e.target.id]) navLinks[e.target.id].classList.add("active");
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    sectionIds.forEach(function(id){ var el = document.getElementById(id); if (el) ioActive.observe(el); });
+  }
+
+  // services + faq accordions
+  function wireAccordion(btnSel, itemSel){
+    Array.prototype.forEach.call(document.querySelectorAll(btnSel), function(b){
+      b.addEventListener("click", function(){
+        var item = b.closest(itemSel);
+        var open = item.classList.toggle("open");
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+  }
+  wireAccordion(".svc-head", ".svc");
+  wireAccordion(".faq-q", ".faq-item");
+
+  // online booking: paste your Calendly or Google Calendar appointment link between the
+  // quotation marks below. Every "Request a free consultation" button then switches to
+  // "Book a free 20-minute consultation" and opens that link. Leave it empty until then.
+  var BOOKING_URL = "";
+  if (BOOKING_URL){
+    Array.prototype.forEach.call(document.querySelectorAll(".js-book"), function(a){
+      a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Book a free 20-minute consultation";
+    });
+    var bookAlt = document.getElementById("bookAlt"); if (bookAlt) bookAlt.hidden = false;
+  }
+
+  // testimonials — PLACEHOLDER quotes; replace before sharing publicly
+  var TESTI = [
+    ["Add a real client quote here — a sentence or two in a parent's or student's own words about what working together was like.", "Parent, Class of 20XX — replace"],
+    ["A second short testimonial goes here. Specific, honest comments build far more trust than polished marketing language.", "Student — replace"],
+    ["A third optional quote. Keep these genuine; never publish invented testimonials.", "Parent — replace"]
+  ];
+  var tText = document.getElementById("tText");
+  var tAttr = document.getElementById("tAttr");
+  var tQuote = document.getElementById("tQuote");
+  var tDots = document.getElementById("tDots");
+  var idx = 0, timer = null;
+  function render(i){ tText.textContent = TESTI[i][0]; tAttr.textContent = TESTI[i][1];
+    Array.prototype.forEach.call(tDots.children, function(d, n){ d.classList.toggle("on", n === i); }); }
+  function fadeTo(i){
+    if (reduce){ idx = i; render(i); return; }
+    tQuote.classList.add("fade"); tAttr.classList.add("fade");
+    setTimeout(function(){ idx = i; render(i); tQuote.classList.remove("fade"); tAttr.classList.remove("fade"); }, 360);
+  }
+  TESTI.forEach(function(_, n){
+    var dot = document.createElement("button");
+    dot.setAttribute("aria-label", "Quote " + (n + 1));
+    dot.addEventListener("click", function(){ if (timer) clearInterval(timer); fadeTo(n); start(); });
+    tDots.appendChild(dot);
+  });
+  render(0);
+  function start(){ if (reduce) return; timer = setInterval(function(){ fadeTo((idx + 1) % TESTI.length); }, 6500); }
+  start();
+})();
+</script>
+</body>
+</html>
